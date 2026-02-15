@@ -1,0 +1,20 @@
+body.slides {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: #111827;
+  color: #f9fafb;
+  margin: 0;
+}
+.slide {
+  padding: 3rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+h1,
+h2 {
+  margin-bottom: 1.5rem;
+}

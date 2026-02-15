@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Financiere 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #111827;
+            color: #f9fafb;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            padding: 60px;
+            background: #111827;
+            color: #f9fafb;
+            overflow-y: auto;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-header {
+            margin-bottom: 40px;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #3b82f6;
+        }
+
+        .slide-subtitle {
+            font-size: 24px;
+            color: #d1d5db;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .bullet-list li {
+            font-size: 18px;
+            margin-bottom: 16px;
+            padding-left: 24px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .bullet-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: #1f2937;
+            padding: 24px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .kpi-label {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .kpi-card.positive .kpi-value {
+            color: #10b981;
+        }
+
+        .kpi-card.negative .kpi-value {
+            color: #ef4444;
+        }
+
+        .kpi-card.neutral .kpi-value {
+            color: #3b82f6;
+        }
+
+        .kpi-detail {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #1f2937;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: #374151;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .comparison-table td {
+            padding: 14px 16px;
+            border-top: 1px solid #374151;
+            font-size: 16px;
+        }
+
+        .comparison-table tr:hover {
+            background: #374151;
+        }
+
+        .metric-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .metric-label {
+            width: 150px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .metric-chart {
+            flex: 1;
+            height: 24px;
+            background: #374151;
+            border-radius: 4px;
+            position: relative;
+            margin: 0 16px;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        .metric-fill.good {
+            background: #10b981;
+        }
+
+        .metric-fill.bad {
+            background: #ef4444;
+        }
+
+        .metric-value {
+            width: 80px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: #374151;
+            margin: 24px 0;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .slide-number {
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        button:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .cascade-flow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        .cascade-item {
+            flex: 1;
+            background: #1f2937;
+            padding: 16px;
+            border-radius: 6px;
+            text-align: center;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .cascade-item.negative {
+            border-left-color: #ef4444;
+        }
+
+        .cascade-arrow {
+            font-size: 24px;
+            color: #6b7280;
+        }
+
+        .cascade-label {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+
+        .cascade-value {
+            font-size: 20px;
+        }
+
+        .cascade-value.negative {
+            color: #ef4444;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .column-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+
+        .alert-box {
+            background: #7f1d1d;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .success-box {
+            background: #064e3b;
+            border-left: 4px solid #10b981;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .action-box {
+            background: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .priority-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .priority-1 {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .priority-2 {
+            background: #f97316;
+            color: #fff;
+        }
+
+        .priority-3 {
+            background: #eab308;
+            color: #000;
+        }
+
+        @media (max-height: 800px) {
+            .slide {
+                padding: 40px;
+            }
+
+            .slide-title {
+                font-size: 36px;
+            }
+
+            .bullet-list li {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+        }
+
+        @media print {
+            .nav-buttons, .footer {
+                display: none;
+            }
+
+            .slide {
+                page-break-after: always;
+                display: flex !important;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- SLIDE 1: TITRE -->
+        <div class="slide active">
+            <div class="slide-content" style="justify-content: center; text-align: center;">
+                <h1 class="slide-title" style="font-size: 56px; margin-bottom: 40px;">Analyse Financière</h1>
+                <p style="font-size: 32px; color: #d1d5db; margin-bottom: 20px;">Exercice 2025</p>
+                <p style="font-size: 20px; color: #9ca3af; margin-bottom: 60px;">Commerce de détail - Secteur 47.19B EUR</p>
+                <div style="border-top: 2px solid #3b82f6; padding-top: 40px;">
+                    <p style="font-size: 16px; color: #6b7280;">Document confidentiel - Données anonymisées</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: VUE D'ENSEMBLE -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Vue d'Ensemble</h2>
+            </div>
+            <div class="slide-content">
+                <div class="kpi-grid">
+                    <div class="kpi-card neutral">
+                        <div class="kpi-label">Chiffre d'affaires</div>
+                        <div class="kpi-value">456 K€</div>
+                        <div class="kpi-detail">= Médiane secteur</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Marge brute</div>
+                        <div class="kpi-value" style="color: #10b981;">44.08%</div>
+                        <div class="kpi-detail">Excellente performance</div>
+                    </div>
+                    <div class="kpi-card negative">
+                        <div class="kpi-label">Résultat net</div>
+                        <div class="kpi-value">-101 K€</div>
+                        <div class="kpi-detail">Perte critique</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div style="background: #1f2937; padding: 24px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <p style="font-size: 18px; margin-bottom: 12px;">Score global</p>
+                        <p style="font-size: 40px; font-weight: 700; color: #ef4444;">3/10</p>
+                        <p style="font-size: 16px; color: #9ca3af; margin-top: 16px;">Marge brute excellente mais charges trop élevées = situation critique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: KPI CLES -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">KPIs Clés</h2>
+            </div>
+            <div class="slide-content">
+                <div class="kpi-grid">
+                    <div class="kpi-card neutral">
+                        <div class="kpi-label">Chiffre d'affaires</div>
+                        <div class="kpi-value">456 000 €</div>
+                    </div>
+                    <div class="kpi-card positive">
+                        <div class="kpi-label">Marge brute %</div>
+                        <div class="kpi-value">44.08%</div>
+                    </div>
+                    <div class="kpi-card negative">
+                        <div class="kpi-label">Résultat d'exploitation</div>
+                        <div class="kpi-value">-76 820 €</div>
+                    </div>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-card negative">
+                        <div class="kpi-label">Besoin en fonds de roulement</div>
+                        <div class="kpi-value">52 jours</div>
+                        <div class="kpi-detail">vs 25 secteur</div>
+                    </div>
+                    <div class="kpi-card negative">
+                        <div class="kpi-label">Trésorerie nette</div>
+                        <div class="kpi-value">-386 570 €</div>
+                    </div>
+                    <div class="kpi-card negative">
+                        <div class="kpi-label">Résultat net</div>
+                        <div class="kpi-value">-101 070 €</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: ANALYSE DES MARGES -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Analyse des Marges</h2>
+                <p class="slide-subtitle">Cascade de la profitabilité</p>
+            </div>
+            <div class="slide-content">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 40px; overflow-x: auto;">
+                    <div class="cascade-item">
+                        <div class="cascade-label">CA</div>
+                        <div class="cascade-value">456 K€</div>
+                    </div>
+                    <div class="cascade-arrow">→</div>
+                    <div class="cascade-item">
+                        <div class="cascade-label">Marge brute</div>
+                        <div class="cascade-value">201 K€ (44%)</div>
+                    </div>
+                    <div class="cascade-arrow">→</div>
+                    <div class="cascade-item">
+                        <div class="cascade-label">VA</div>
+                        <div class="cascade-value">143 K€ (31%)</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 40px; overflow-x: auto;">
+                    <div class="cascade-item negative">
+                        <div class="cascade-label">EBE</div>
+                        <div class="cascade-value negative">-76 820 €</div>
+                    </div>
+                    <div class="cascade-arrow">→</div>
+                    <div class="cascade-item negative">
+                        <div class="cascade-label">Résultat net</div>
+                        <div class="cascade-value negative">-101 070 €</div>
+                    </div>
+                </div>
+
+                <div class="alert-box">
+                    <strong>Point de rupture identifié</strong><br>
+                    Charges de personnel (216 K€) absorbent plus que l'intégralité de la marge brute
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: STRUCTURE FINANCIERE -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Structure Financière</h2>
+                <p class="slide-subtitle">Situation d'endettement critique</p>
+            </div>
+            <div class="slide-content">
+                <div class="metric-bar">
+                    <div class="metric-label">Endettement</div>
+                    <div class="metric-chart">
+                        <div class="metric-fill bad" style="width: 100%;"></div>
+                    </div>
+                    <div class="metric-value">155%</div>
+                </div>
+
+                <div class="metric-bar">
+                    <div class="metric-label">Norme secteur</div>
+                    <div class="metric-chart">
+                        <div class="metric-fill good" style="width: 35%;"></div>
+                    </div>
+                    <div class="metric-value">55%</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <ul class="bullet-list" style="margin-top: 30px;">
+                    <li><strong>Fonds de roulement</strong>: -321 270 € (négatif critique)</li>
+                    <li><strong>Trésorerie nette</strong>: -386 570 € (situation intenable)</li>
+                    <li><strong>Délai clients</strong>: 225 jours (vs 60-90 normal)</li>
+                    <li><strong>Analyse</strong>: Restructuration financière urgente nécessaire</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: BENCHMARK SECTORIEL -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Benchmark Sectoriel</h2>
+                <p class="slide-subtitle">Comparaison ratios clés</p>
+            </div>
+            <div class="slide-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Ratio</th>
+                            <th>Entreprise</th>
+                            <th>Secteur</th>
+                            <th>Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Marge brute %</td>
+                            <td style="color: #10b981; font-weight: 600;">44.08%</td>
+                            <td>28.5%</td>
+                            <td style="color: #10b981;">✓ Excellent</td>
+                        </tr>
+                        <tr>
+                            <td>VA / CA %</td>
+                            <td style="color: #10b981; font-weight: 600;">31.29%</td>
+                            <td>22%</td>
+                            <td style="color: #10b981;">✓ Supérieur</td>
+                        </tr>
+                        <tr>
+                            <td>Charges personnel / CA</td>
+                            <td style="color: #ef4444; font-weight: 600;">47.53%</td>
+                            <td>15%</td>
+                            <td style="color: #ef4444;">✗ 3x norme</td>
+                        </tr>
+                        <tr>
+                            <td>Endettement</td>
+                            <td style="color: #ef4444; font-weight: 600;">155%</td>
+                            <td>55%</td>
+                            <td style="color: #ef4444;">✗ Critique</td>
+                        </tr>
+                        <tr>
+                            <td>BFR (jours)</td>
+                            <td style="color: #ef4444; font-weight: 600;">52 jours</td>
+                            <td>25 jours</td>
+                            <td style="color: #ef4444;">✗ 2x norm</td>
+                        </tr>
+                        <tr>
+                            <td>Délai clients (jours)</td>
+                            <td style="color: #ef4444; font-weight: 600;">225 jours</td>
+                            <td>60-90 j</td>
+                            <td style="color: #ef4444;">✗ Excessif</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: FORCES -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Forces</h2>
+                <p class="slide-subtitle">Éléments positifs à capitaliser</p>
+            </div>
+            <div class="slide-content">
+                <ul class="bullet-list">
+                    <li><strong>Marge brute commerciale exceptionnelle</strong><br>44% vs 28.5% secteur = forte capacité de négociation fournisseurs</li>
+                    <li><strong>Taux de valeur ajoutée supérieur</strong><br>31% vs 22% secteur = efficacité opérationnelle relative</li>
+                    <li><strong>Chiffre d'affaires en ligne avec le marché</strong><br>456 K€ = médiane secteur, positionnement comparable</li>
+                    <li><strong>Capacité à générer de la valeur</strong><br>Base de rentabilité possible avec restructuration charges</li>
+                </ul>
+
+                <div class="success-box" style="margin-top: 40px;">
+                    <strong>Conclusion sur les forces</strong><br>
+                    L'entreprise dispose d'une bonne maitrise commerciale et opérationnelle. La profitabilité est possible si les charges sont restructurées.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: POINTS D'ATTENTION -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Points d'Attention</h2>
+                <p class="slide-subtitle">Facteurs de risque critiques</p>
+            </div>
+            <div class="slide-content">
+                <ul class="bullet-list">
+                    <li><strong>Charges personnel = 3x la norme</strong><br>216 K€ = 47.5% CA vs 15% secteur. Restructuration indispensable</li>
+                    <li><strong>Délai clients excessif</strong><br>225 jours vs 60-90 normal = dysfonctionnement de recouvrement</li>
+                    <li><strong>BFR trop élevé</strong><br>52 jours vs 25 secteur. Impact direct sur trésorerie</li>
+                    <li><strong>Trésorerie critique</strong><br>-386 570 € = incapacité à faire face aux obligations court terme</li>
+                    <li><strong>Endettement insoutenable</strong><br>155% vs 55% secteur. Pression de remboursement permanente</li>
+                </ul>
+
+                <div class="alert-box" style="margin-top: 30px;">
+                    <strong>Diagnostic: Urgence de restructuration</strong><br>
+                    Risque d'insolvabilité sans intervention immédiate sur charges et recouvrement
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: QUESTIONS & NEXT STEPS -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Questions & Actions Prioritaires</h2>
+            </div>
+            <div class="slide-content">
+                <div style="margin-bottom: 30px;">
+                    <p style="font-size: 16px; font-weight: 600; color: #3b82f6; margin-bottom: 16px;">5 Questions clés</p>
+                    <ul class="bullet-list" style="margin-left: 0;">
+                        <li>Quel est le fondement des 216 K€ de charges personnel ?</li>
+                        <li>Quels clients représentent les 225 jours de délai ?</li>
+                        <li>Quel plan d'apurement de la trésorerie (-386 K€) ?</li>
+                        <li>Quelle structure d'endettement (dettes vs fonds propres) ?</li>
+                        <li>Quel potentiel de croissance CA sans augmenter frais fixes ?</li>
+                    </ul>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div style="margin-top: 30px;">
+                    <p style="font-size: 16px; font-weight: 600; color: #3b82f6; margin-bottom: 16px;">Plan d'action</p>
+                    <div class="action-box">
+                        <span class="priority-label priority-1">CT</span><strong>Court terme</strong> (0-3 mois): Audit masse salariale + Plan recouvrement clients
+                    </div>
+                    <div class="action-box">
+                        <span class="priority-label priority-2">MT</span><strong>Moyen terme</strong> (3-12 mois): Restructuration charges + Renégociation dettes
+                    </div>
+                    <div class="action-box">
+                        <span class="priority-label priority-3">LT</span><strong>Long terme</strong> (12+ mois): Désendettement progressif + Croissance rentable
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: CONCLUSION -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Conclusion & Recommandations</h2>
+            </div>
+            <div class="slide-content">
+                <div style="background: #1f2937; padding: 24px; border-radius: 8px; margin-bottom: 30px;">
+                    <p style="font-size: 16px; color: #9ca3af; margin-bottom: 8px;">Score global</p>
+                    <p style="font-size: 44px; font-weight: 700; color: #ef4444;">3/10</p>
+                    <p style="font-size: 14px; color: #6b7280; margin-top: 12px;">Rentabilité: 5/10 | Solvabilité: 1/10 | Liquidité: 1/10 | Activité: 4/10</p>
+                </div>
+
+                <p style="font-size: 16px; color: #d1d5db; margin-bottom: 24px; font-style: italic;">Plan d'action urgent requis</p>
+
+                <div class="alert-box">
+                    <span class="priority-label priority-1">PRIORITE 1</span>
+                    <strong>Audit masse salariale</strong> - Identifier les 47.5% CA à restructurer
+                </div>
+
+                <div class="alert-box">
+                    <span class="priority-label priority-2">PRIORITE 2</span>
+                    <strong>Plan de recouvrement clients</strong> - Réduire délai de 225 à 90 jours
+                </div>
+
+                <div class="alert-box">
+                    <span class="priority-label priority-3">PRIORITE 3</span>
+                    <strong>Restructuration financière</strong> - Refinancer ou réduire endettement 155%
+                </div>
+
+                <p style="margin-top: 40px; font-size: 18px; font-weight: 600; text-align: center; color: #3b82f6;">
+                    Prochain rendez-vous - Discussion approfondie
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="footer">
+        <span>Document confidentiel - Données anonymisées</span>
+        <span class="slide-number"><span id="current-slide">1</span> / 10</span>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button id="prev-btn" onclick="previousSlide()">← Précédent</button>
+        <button id="next-btn" onclick="nextSlide()">Suivant →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

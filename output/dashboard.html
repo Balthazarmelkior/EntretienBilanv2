@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Analyse Financière</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            padding: 2rem;
+            border-bottom: 2px solid #3b82f6;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f9fafb;
+        }
+
+        .global-score {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#ef4444 0deg 108deg, #f59e0b 108deg 180deg, #111827 180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #f9fafb;
+            border: 3px solid #ef4444;
+        }
+
+        .score-text h3 {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-text p {
+            font-size: 0.85rem;
+            color: #ef4444;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #3b82f6;
+            color: #f9fafb;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .kpi-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #3b82f6;
+        }
+
+        .kpi-card.warning::before {
+            background: #f59e0b;
+        }
+
+        .kpi-card.danger::before {
+            background: #ef4444;
+        }
+
+        .kpi-card.success::before {
+            background: #10b981;
+        }
+
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f9fafb;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-unit {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .kpi-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #374151;
+        }
+
+        .indicator-text {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .indicator-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: rgba(16,185,129,0.2);
+            color: #10b981;
+        }
+
+        .badge-warning {
+            background: rgba(245,158,11,0.2);
+            color: #f59e0b;
+        }
+
+        .badge-danger {
+            background: rgba(239,68,68,0.2);
+            color: #ef4444;
+        }
+
+        .chart-container {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .benchmark-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .benchmark-table thead {
+            background: #374151;
+        }
+
+        .benchmark-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #f9fafb;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .benchmark-table td {
+            padding: 1rem;
+            border-top: 1px solid #374151;
+            font-size: 0.9rem;
+        }
+
+        .benchmark-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .cell-client {
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .cell-sector {
+            color: #9ca3af;
+        }
+
+        .cell-status-excellent {
+            color: #10b981;
+        }
+
+        .cell-status-good {
+            color: #3b82f6;
+        }
+
+        .cell-status-attention {
+            color: #f59e0b;
+        }
+
+        .cell-status-critical {
+            color: #ef4444;
+        }
+
+        .alerts-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .alert {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-left: 4px solid #f59e0b;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .alert.critical {
+            border-left-color: #ef4444;
+        }
+
+        .alert-text {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: #f9fafb;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-desc {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .alert-severity {
+            margin-left: 1rem;
+        }
+
+        .severity-high {
+            background: rgba(239,68,68,0.2);
+            color: #ef4444;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #374151;
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .global-score {
+                width: 100%;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .benchmark-table th,
+            .benchmark-table td {
+                padding: 0.75rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: currentColor;
+            margin-left: 0.5rem;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Tableau de Bord - Analyse Financière Exercice 2025</h1>
+            <div class="global-score">
+                <div class="score-circle" id="scoreCircle">3/10</div>
+                <div class="score-text">
+                    <h3>Score Global</h3>
+                    <p>Faible</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Indicateurs Clés</h2>
+            <div class="kpi-grid" id="kpiGrid"></div>
+        </section>
+
+        <section>
+            <h2>Évolution du Chiffre d'Affaires</h2>
+            <div class="chart-container">
+                <canvas id="caChart" width="800" height="300"></canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>Scoring - Performance Financière</h2>
+            <div class="chart-container">
+                <canvas id="radarChart" width="400" height="400"></canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>Benchmark - Client vs Secteur</h2>
+            <table class="benchmark-table">
+                <thead>
+                    <tr>
+                        <th>Ratio</th>
+                        <th>Client</th>
+                        <th>Secteur</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody id="benchmarkBody"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Alertes Critiques</h2>
+            <div class="alerts-container" id="alertsContainer"></div>
+        </section>
+    </main>
+
+    <footer>
+        Données anonymisées - Exercice 2025 - Secteur 47.19B
+    </footer>
+
+    <script>
+        const dashboardData = {
+            aggregates: {
+                ca: 456000,
+                margeBruteCom: 201000,
+                margeBruteComPct: 44.08,
+                valeurAjoutee: 142700,
+                valeurAjourteePct: 31.29,
+                ebe: -76820,
+                resultatExploitation: -88320,
+                resultatNet: -101070,
+                resultatNetPct: -22.16
+            },
+            balance: {
+                totalActif: 210000,
+                immobilisationsNettes: 104600,
+                stocks: 48000,
+                tresorerieActive: 41000,
+                capitauxPropres: -55000,
+                emprunts: 97000,
+                dettesFournisseurs: 120000
+            },
+            ratios: [
+                { name: 'Marge brute', client: 44.08, sector: 28.5, status: 'Excellent' },
+                { name: 'Marge nette', client: -22.16, sector: 2.8, status: 'Critique' },
+                { name: 'VA/CA', client: 31.29, sector: 22, status: 'Bon' },
+                { name: 'Endettement', client: 155.19, sector: 55, status: 'Critique' },
+                { name: 'Rotation stocks', client: 68.71, sector: 45, status: 'Attention' },
+                { name: 'Délai clients', client: 224.92, sector: 15, status: 'Critique' },
+                { name: 'Délai fournisseurs', client: 381.58, sector: 35, status: 'Critique' },
+                { name: 'BFR jours CA', client: 52.27, sector: 25, status: 'Critique' },
+                { name: 'Personnel/CA', client: 47.53, sector: 15, status: 'Critique' },
+                { name: 'CAF/CA', client: -19.64, sector: 5, status: 'Critique' }
+            ],
+            scores: {
+                rentabilite: 5,
+                solvabilite: 1,
+                liquidite: 1,
+                activite: 4,
+                global: 3
+            },
+            caMensuel: [
+                { month: 'Jan', value: 60000 },
+                { month: 'Fév', value: 30000 },
+                { month: 'Mar', value: 55000 },
+                { month: 'Avr', value: 45000 },
+                { month: 'Mai', value: 28000 },
+                { month: 'Juin', value: 35000 },
+                { month: 'Juil', value: 20000 },
+                { month: 'Aoû', value: 18000 },
+                { month: 'Sep', value: 33000 },
+                { month: 'Oct', value: 44000 },
+                { month: 'Nov', value: 38000 },
+                { month: 'Déc', value: 50000 }
+            ],
+            alerts: [
+                { title: 'Marge nette alarmante', desc: 'Résultat net négatif de -101 070 EUR (-22.16%)', severity: 'high' },
+                { title: 'Ratio endettement critique', desc: '155.19% vs 55% en secteur', severity: 'high' },
+                { title: 'Rotation stocks lente', desc: '68.71 jours vs 45 jours en secteur', severity: 'high' },
+                { title: 'Délai clients excessif', desc: '224.92 jours vs 15 jours en secteur', severity: 'high' },
+                { title: 'Délai fournisseurs excessif', desc: '381.58 jours vs 35 jours en secteur', severity: 'high' },
+                { title: 'BFR trop élevé', desc: '52.27 jours CA vs 25 jours en secteur', severity: 'high' },
+                { title: 'Charges personnel disproportionnées', desc: '47.53% du CA vs 15% en secteur', severity: 'high' },
+                { title: 'CAF négative', desc: '-19.64% du CA', severity: 'high' },
+                { title: 'Trésorerie négative', desc: 'Position de trésorerie critique', severity: 'high' }
+            ]
+        };
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0
+            }).format(value);
+        }
+
+        function formatNumber(value, decimals = 2) {
+            return new Intl.NumberFormat('fr-FR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            }).format(value);
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'Excellent': return 'success';
+                case 'Bon': return 'good';
+                case 'Attention': return 'warning';
+                case 'Critique': return 'danger';
+                default: return 'warning';
+            }
+        }
+
+        function renderKPIs() {
+            const kpis = [
+                {
+                    label: 'Chiffre d\'Affaires',
+                    value: formatCurrency(dashboardData.aggregates.ca),
+                    indicator: 'vs secteur: stable',
+                    status: 'info'
+                },
+                {
+                    label: 'Marge Brute',
+                    value: formatNumber(dashboardData.aggregates.margeBruteComPct) + '%',
+                    indicator: 'Excellent vs 28.5%',
+                    status: 'success'
+                },
+                {
+                    label: 'Résultat Net',
+                    value: formatCurrency(dashboardData.aggregates.resultatNet),
+                    indicator: dashboardData.aggregates.resultatNetPct + '% du CA',
+                    status: 'danger'
+                },
+                {
+                    label: 'BFR (Jours CA)',
+                    value: formatNumber(dashboardData.ratios[7].client, 2) + ' j',
+                    indicator: 'vs 25j en secteur',
+                    status: 'danger'
+                },
+                {
+                    label: 'Trésorerie',
+                    value: formatCurrency(dashboardData.balance.tresorerieActive),
+                    indicator: 'Position critique',
+                    status: 'danger'
+                },
+                {
+                    label: 'CAF',
+                    value: formatNumber(dashboardData.ratios[9].client) + '%',
+                    indicator: 'vs 5% en secteur',
+                    status: 'danger'
+                }
+            ];
+
+            const grid = document.getElementById('kpiGrid');
+            grid.innerHTML = kpis.map(kpi => `
+                <div class="kpi-card ${kpi.status}">
+                    <div class="kpi-label">${kpi.label}</div>
+                    <div class="kpi-value">${kpi.value}</div>
+                    <div class="kpi-indicator">
+                        <span class="indicator-text">${kpi.indicator}</span>
+                        <span class="indicator-badge badge-${kpi.status === 'info' ? 'warning' : kpi.status}">
+                            ${kpi.status === 'success' ? '✓' : kpi.status === 'danger' ? '⚠' : '→'}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function drawCAChart() {
+            const canvas = document.getElementById('caChart');
+            const ctx = canvas.getContext('2d');
+
+            const width = canvas.offsetWidth || 800;
+            const height = 300;
+            canvas.width = width;
+            canvas.height = height;
+
+            const padding = 40;
+            const chartWidth = width - 2 * padding;
+            const chartHeight = height - 2 * padding;
+
+            const maxCA = Math.max(...dashboardData.caMensuel.map(m => m.value));
+            const barWidth = chartWidth / dashboardData.caMensuel.length;
+            const barSpacing = barWidth * 0.1;
+            const actualBarWidth = barWidth - barSpacing;
+
+            ctx.fillStyle = '#f9fafb';
+            ctx.font = '12px sans-serif';
+            ctx.textAlign = 'center';
+
+            dashboardData.caMensuel.forEach((month, index) => {
+                const x = padding + index * barWidth + barSpacing / 2;
+                const barHeight = (month.value / maxCA) * chartHeight;
+                const y = padding + chartHeight - barHeight;
+
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillRect(x, y, actualBarWidth, barHeight);
+
+                ctx.fillStyle = '#9ca3af';
+                ctx.fillText(month.month, x + actualBarWidth / 2, padding + chartHeight + 20);
+
+                ctx.fillStyle = '#f9fafb';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.fillText(formatCurrency(month.value).split(' ')[0], x + actualBarWidth / 2, y - 5);
+            });
+
+            ctx.strokeStyle = '#374151';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding + chartHeight);
+            ctx.lineTo(width - padding, padding + chartHeight);
+            ctx.stroke();
+        }
+
+        function drawRadarChart() {
+            const canvas = document.getElementById('radarChart');
+            const ctx = canvas.getContext('2d');
+
+            const size = Math.min(canvas.offsetWidth || 400, 400);
+            canvas.width = size;
+            canvas.height = size;
+
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const radius = size / 3;
+
+            const scores = [
+                { label: 'Rentabilité', value: dashboardData.scores.rentabilite },
+                { label: 'Solvabilité', value: dashboardData.scores.solvabilite },
+                { label: 'Liquidité', value: dashboardData.scores.liquidite },
+                { label: 'Activité', value: dashboardData.scores.activite }
+            ];
+
+            const angleSlice = (Math.PI * 2) / scores.length;
+
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.1)';
+            ctx.beginPath();
+            for (let i = 0; i < scores.length; i++) {
+                const angle = angleSlice * i - Math.PI / 2;
+                const x = centerX + Math.cos(angle) * radius * (scores[i].value / 10);
+                const y = centerY + Math.sin(angle) * radius * (scores[i].value / 10);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            for (let i = 0; i < scores.length; i++) {
+                const angle = angleSlice * i - Math.PI / 2;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+
+                ctx.strokeStyle = '#374151';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#f9fafb';
+                ctx.font = 'bold 12px sans-serif';
+                ctx.textAlign = 'center';
+                const labelX = centerX + Math.cos(angle) * (radius + 40);
+                const labelY = centerY + Math.sin(angle) * (radius + 40);
+                ctx.fillText(scores[i].label, labelX, labelY);
+
+                ctx.fillStyle = '#3b82f6';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.fillText(scores[i].value + '/10', labelX, labelY + 20);
+            }
+
+            ctx.fillStyle = '#f9fafb';
+            ctx.font = '11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Score Radar', centerX, centerY - 10);
+        }
+
+        function renderBenchmark() {
+            const tbody = document.getElementById('benchmarkBody');
+            tbody.innerHTML = dashboardData.ratios.map(ratio => {
+                const colorClass = 'cell-status-' + getStatusColor(ratio.status).toLowerCase();
+                return `
+                    <tr>
+                        <td>${ratio.name}</td>
+                        <td class="cell-client">${formatNumber(ratio.client, 2)}</td>
+                        <td class="cell-sector">${formatNumber(ratio.sector, 2)}</td>
+                        <td class="${colorClass}">${ratio.status}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderAlerts() {
+            const container = document.getElementById('alertsContainer');
+            container.innerHTML = dashboardData.alerts.map(alert => `
+                <div class="alert ${alert.severity === 'high' ? 'critical' : ''}">
+                    <div class="alert-text">
+                        <div class="alert-title">${alert.title}</div>
+                        <div class="alert-desc">${alert.desc}</div>
+                    </div>
+                    <div class="alert-severity">
+                        <span class="severity-${alert.severity}">${alert.severity.toUpperCase()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function init() {
+            renderKPIs();
+            renderBenchmark();
+            renderAlerts();
+
+            setTimeout(() => {
+                drawCAChart();
+                drawRadarChart();
+            }, 100);
+
+            window.addEventListener('resize', () => {
+                drawCAChart();
+                drawRadarChart();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

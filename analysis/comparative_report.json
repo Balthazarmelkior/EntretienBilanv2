@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "generated_at": "2026-02-15T16:23:36.222039",
+    "exercice": "2025",
+    "sector_code": "47.19B",
+    "sector_label": "Commerce de détail non spécialisé"
+  },
+  "kpis": [
+    {
+      "name": "Chiffre d'affaires",
+      "value": 456000.0,
+      "unit": "EUR",
+      "sector_median": 450000,
+      "sector_q1": 250000,
+      "sector_q3": 800000,
+      "position": "above_median",
+      "percentile_estimate": "Q3",
+      "score": 6,
+      "comment": "En ligne avec le secteur"
+    },
+    {
+      "name": "Marge brute",
+      "value": 44.08,
+      "unit": "%",
+      "sector_median": 28.5,
+      "sector_q1": 24.0,
+      "sector_q3": 33.0,
+      "position": "above_median",
+      "percentile_estimate": "Q4",
+      "score": 9,
+      "comment": "Performance excellente, 44.1 au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "Marge nette",
+      "value": -22.16,
+      "unit": "%",
+      "sector_median": 2.8,
+      "sector_q1": 1.5,
+      "sector_q3": 4.5,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "En retrait par rapport à la médiane du secteur"
+    },
+    {
+      "name": "Taux de valeur ajoutée",
+      "value": 31.29,
+      "unit": "%",
+      "sector_median": 22.0,
+      "sector_q1": 18.0,
+      "sector_q3": 26.0,
+      "position": "above_median",
+      "percentile_estimate": "Q4",
+      "score": 9,
+      "comment": "Performance excellente, 31.3 au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "EBIT",
+      "value": -76820.0,
+      "unit": "EUR",
+      "sector_median": null,
+      "position": "no_benchmark",
+      "percentile_estimate": "N/A",
+      "comment": "Pas de benchmark disponible"
+    },
+    {
+      "name": "Ratio endettement",
+      "value": 155.19,
+      "unit": "%",
+      "sector_median": 55.0,
+      "sector_q1": 40.0,
+      "sector_q3": 70.0,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "Au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "Rotation des stocks",
+      "value": 68.71,
+      "unit": "jours",
+      "sector_median": 45,
+      "sector_q1": 30,
+      "sector_q3": 65,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "Au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "Délai clients",
+      "value": 224.92,
+      "unit": "jours",
+      "sector_median": 15,
+      "sector_q1": 0,
+      "sector_q3": 30,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "Au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "Délai fournisseurs",
+      "value": 381.58,
+      "unit": "jours",
+      "sector_median": 35,
+      "sector_q1": 25,
+      "sector_q3": 50,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "Au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "BFR en jours de CA",
+      "value": 52.27,
+      "unit": "jours",
+      "sector_median": 25,
+      "sector_q1": 15,
+      "sector_q3": 40,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "Au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "Frais personnel / CA",
+      "value": 47.53,
+      "unit": "%",
+      "sector_median": 15.0,
+      "sector_q1": 10.0,
+      "sector_q3": 20.0,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "Au-dessus de la médiane du secteur"
+    },
+    {
+      "name": "CAF / CA",
+      "value": -19.64,
+      "unit": "%",
+      "sector_median": 5.0,
+      "sector_q1": 3.0,
+      "sector_q3": 8.0,
+      "position": "below_median",
+      "percentile_estimate": "Q1",
+      "score": 1,
+      "comment": "En retrait par rapport à la médiane du secteur"
+    },
+    {
+      "name": "Trésorerie nette",
+      "value": -386570.0,
+      "unit": "EUR",
+      "sector_median": null,
+      "position": "no_benchmark",
+      "percentile_estimate": "N/A",
+      "comment": "Pas de benchmark disponible"
+    },
+    {
+      "name": "Fonds de roulement",
+      "value": -321270.0,
+      "unit": "EUR",
+      "sector_median": null,
+      "position": "no_benchmark",
+      "percentile_estimate": "N/A",
+      "comment": "Pas de benchmark disponible"
+    }
+  ],
+  "scoring": {
+    "rentabilite": {
+      "score": 5,
+      "label": "Moyen"
+    },
+    "solvabilite": {
+      "score": 1,
+      "label": "Faible"
+    },
+    "liquidite": {
+      "score": 1,
+      "label": "Faible"
+    },
+    "activite": {
+      "score": 4,
+      "label": "Moyen"
+    },
+    "global": {
+      "score": 3,
+      "label": "Faible"
+    }
+  },
+  "forces": [
+    {
+      "titre": "Force: Chiffre d'affaires",
+      "detail": "Chiffre d'affaires de 456000.0EUR dépasse la médiane du secteur (450000EUR)",
+      "kpi_associe": "Chiffre d'affaires"
+    },
+    {
+      "titre": "Force: Marge brute",
+      "detail": "Marge brute de 44.08% dépasse la médiane du secteur (28.5%)",
+      "kpi_associe": "Marge brute"
+    },
+    {
+      "titre": "Force: Taux de valeur ajoutée",
+      "detail": "Taux de valeur ajoutée de 31.29% dépasse la médiane du secteur (22.0%)",
+      "kpi_associe": "Taux de valeur ajoutée"
+    },
+    {
+      "titre": "Force: Ratio endettement",
+      "detail": "Ratio endettement de 155.19% est meilleur que la médiane (55.0%)",
+      "kpi_associe": "Ratio endettement"
+    },
+    {
+      "titre": "Force: Rotation des stocks",
+      "detail": "Rotation des stocks de 68.71jours est meilleur que la médiane (45jours)",
+      "kpi_associe": "Rotation des stocks"
+    },
+    {
+      "titre": "Force: Délai clients",
+      "detail": "Délai clients de 224.92jours est meilleur que la médiane (15jours)",
+      "kpi_associe": "Délai clients"
+    },
+    {
+      "titre": "Force: Délai fournisseurs",
+      "detail": "Délai fournisseurs de 381.58jours est meilleur que la médiane (35jours)",
+      "kpi_associe": "Délai fournisseurs"
+    },
+    {
+      "titre": "Force: BFR en jours de CA",
+      "detail": "BFR en jours de CA de 52.27jours est meilleur que la médiane (25jours)",
+      "kpi_associe": "BFR en jours de CA"
+    },
+    {
+      "titre": "Force: Frais personnel / CA",
+      "detail": "Frais personnel / CA de 47.53% est meilleur que la médiane (15.0%)",
+      "kpi_associe": "Frais personnel / CA"
+    }
+  ],
+  "faiblesses": [
+    {
+      "titre": "Faiblesse: Marge nette",
+      "detail": "Marge nette de -22.16% est en retrait par rapport à la médiane (2.8%)",
+      "kpi_associe": "Marge nette"
+    },
+    {
+      "titre": "Faiblesse: CAF / CA",
+      "detail": "CAF / CA de -19.64% est en retrait par rapport à la médiane (5.0%)",
+      "kpi_associe": "CAF / CA"
+    }
+  ],
+  "alerts": [
+    {
+      "severity": "high",
+      "titre": "Marge nette alarmant",
+      "detail": "Marge nette: -22.16% (secteur: 2.8%)",
+      "kpi_associe": "Marge nette",
+      "questions_exploratoires": [
+        "Quels sont les postes de charges les plus importants?",
+        "La structure de coûts fixes est-elle optimale?",
+        "Y a-t-il des charges exceptionnelles impactant le résultat?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "Ratio endettement alarmant",
+      "detail": "Ratio endettement: 155.19% (secteur: 55.0%)",
+      "kpi_associe": "Ratio endettement",
+      "questions_exploratoires": [
+        "Quel est le coût moyen de la dette?",
+        "Quels investissements sont financés par la dette?",
+        "Existe-t-il une marge de capacité d'emprunt?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "Rotation des stocks alarmant",
+      "detail": "Rotation des stocks: 68.71jours (secteur: 45jours)",
+      "kpi_associe": "Rotation des stocks",
+      "questions_exploratoires": [
+        "Comment est gérée la rotation des stocks?",
+        "Y a-t-il des stocks obsolètes ou surstock?",
+        "Quelle est la politique de réapprovisionnement?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "Délai clients alarmant",
+      "detail": "Délai clients: 224.92jours (secteur: 15jours)",
+      "kpi_associe": "Délai clients",
+      "questions_exploratoires": [
+        "Quelle est la politique de crédit clients?",
+        "Comment est suivi le recouvrement des créances?",
+        "Y a-t-il des clients en retard de paiement?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "Délai fournisseurs alarmant",
+      "detail": "Délai fournisseurs: 381.58jours (secteur: 35jours)",
+      "kpi_associe": "Délai fournisseurs",
+      "questions_exploratoires": [
+        "Quels sont les termes de paiement négociés?",
+        "Existe-t-il des opportunités d'optimisation?",
+        "Comment les paiements sont-ils priorisés?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "BFR en jours de CA alarmant",
+      "detail": "BFR en jours de CA: 52.27jours (secteur: 25jours)",
+      "kpi_associe": "BFR en jours de CA",
+      "questions_exploratoires": [
+        "Quel est le cycle d'exploitation?",
+        "Comment optimiser l'équilibre actif/passif?",
+        "Y a-t-il des améliorations de flux possibles?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "Frais personnel / CA alarmant",
+      "detail": "Frais personnel / CA: 47.53% (secteur: 15.0%)",
+      "kpi_associe": "Frais personnel / CA",
+      "questions_exploratoires": [
+        "Comment améliorer ce ratio?",
+        "Quels sont les benchmarks des compétiteurs?",
+        "Existe-t-il un levier d'amélioration rapide?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "CAF / CA alarmant",
+      "detail": "CAF / CA: -19.64% (secteur: 5.0%)",
+      "kpi_associe": "CAF / CA",
+      "questions_exploratoires": [
+        "Comment améliorer ce ratio?",
+        "Quels sont les benchmarks des compétiteurs?",
+        "Existe-t-il un levier d'amélioration rapide?"
+      ]
+    },
+    {
+      "severity": "high",
+      "titre": "Trésorerie négative",
+      "detail": "Trésorerie nette: -386570.0 EUR - Situation de trésorerie critique",
+      "kpi_associe": "Trésorerie nette",
+      "questions_exploratoires": [
+        "Quels sont les éléments d'actif qui peuvent être liquidés?",
+        "Existe-t-il une ligne de crédit disponible?",
+        "Quel est le calendrier de flux de trésorerie prévisionnel?"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "priorite": 1,
+      "titre": "Traiter 9 alerte(s) critique(s)",
+      "detail": "Mettre en place un plan d'action immédiat",
+      "impact_attendu": "Stabilisation de la situation",
+      "horizon": "court_terme"
+    },
+    {
+      "priorite": 1,
+      "titre": "Renforcer la liquidité",
+      "detail": "Optimiser le BFR et les délais de paiement",
+      "impact_attendu": "-10 jours de BFR",
+      "horizon": "court_terme"
+    },
+    {
+      "priorite": 2,
+      "titre": "Réduire l'endettement",
+      "detail": "Générer de la CAF et réduire progressivement le ratio d'endettement",
+      "impact_attendu": "-5-10% du ratio d'endettement",
+      "horizon": "long_terme"
+    }
+  ],
+  "trends_impact": [
+    {
+      "trend": "Tendance inconnue",
+      "impact_client": "Impact à évaluer",
+      "action_suggeree": "Évaluer les opportunités"
+    },
+    {
+      "trend": "Tendance inconnue",
+      "impact_client": "Impact à évaluer",
+      "action_suggeree": "Évaluer les opportunités"
+    },
+    {
+      "trend": "Tendance inconnue",
+      "impact_client": "Impact à évaluer",
+      "action_suggeree": "Évaluer les opportunités"
+    },
+    {
+      "trend": "Tendance inconnue",
+      "impact_client": "Impact à évaluer",
+      "action_suggeree": "Évaluer les opportunités"
+    },
+    {
+      "trend": "Tendance inconnue",
+      "impact_client": "Impact à évaluer",
+      "action_suggeree": "Évaluer les opportunités"
+    }
+  ]
+}
